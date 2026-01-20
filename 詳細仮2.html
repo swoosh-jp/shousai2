@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FC加盟後マニュアル</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap');
+
+        :root {
+            --primary-color: #003366; /* 濃い紺色 */
+            --accent-color: #f0f0f0;  /* 薄いグレー */
+            --alert-color: #b40000;   /* 警告色 */
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 210mm; /* A4サイズ目安 */
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* ヘッダー・フッター */
+        .doc-footer {
+            font-size: 0.8rem;
+            color: #888;
+            border-top: 1px solid #ddd;
+            margin-top: 40px;
+            padding-top: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* タイトルエリア */
+        .title-area {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .title-sub {
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        .title-main {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 0;
+            line-height: 1.2;
+        }
+        .title-desc {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-top: 0.5rem;
+            display: block;
+        }
+
+        /* セクション見出し */
+        h2 {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 15px;
+            font-size: 1.2rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 5px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        /* STEP 0: ロードマップ */
+        .roadmap-list {
+            margin-left: 20px;
+        }
+        .roadmap-item {
+            margin-bottom: 10px;
+        }
+        .roadmap-step {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .roadmap-detail {
+            font-size: 0.9rem;
+            color: #666;
+            display: block;
+            margin-left: 5.5em; /* STEP X の幅分インデント */
+            margin-top: -1.4em; /* 行送り調整（簡易的） */
+            padding-top: 1.4em;
+        }
+        /* モバイル用のロードマップ調整 */
+        @media (max-width: 600px) {
+            .roadmap-detail {
+                margin-left: 0;
+                margin-top: 0;
+                padding-top: 0;
+                display: block;
+                padding-left: 1em;
+            }
+        }
+
+        /* STEP 1: テーブル */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: var(--accent-color);
+            font-weight: bold;
+            white-space: nowrap;
+            width: 30%;
+        }
+
+        /* STEP 2: リスト */
+        .todo-section {
+            margin-bottom: 20px;
+        }
+        .todo-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        ul, ol {
+            padding-left: 20px;
+            margin-top: 0;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* STEP 4: アラートボックス */
+        .alert-box {
+            border: 2px solid var(--alert-color);
+            padding: 20px;
+            background-color: white;
+            margin-top: 20px;
+        }
+        .alert-title {
+            background-color: var(--alert-color);
+            color: white;
+            padding: 5px 10px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .alert-text {
+            color: var(--alert-color);
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .flow-step {
+            margin-bottom: 15px;
+        }
+        .flow-step-title {
+            color: var(--alert-color);
+            font-weight: bold;
+            display: block;
+        }
+        .action-item {
+            border-top: 1px solid var(--alert-color);
+            margin-top: 15px;
+            padding-top: 10px;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        /* 詳細フローボタン */
+        .button-container {
+            text-align: center;
+            margin-top: 60px;
+            margin-bottom: 40px;
+        }
+        .detail-button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: background-color 0.3s;
+            margin: 10px; /* ボタンの間隔を確保 */
+        }
+        .detail-button:hover {
+            background-color: #002244;
+            transform: translateY(-2px);
+        }
+
+        /* 注釈 */
+        .note {
+            font-size: 0.85rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- タイトルエリア -->
+    <div class="title-area">
+        <span class="title-sub">新規加盟店オーナー様向け</span>
+        <h1 class="title-main">FC加盟後マニュアル</h1>
+        <span class="title-desc">要点説明ダイジェスト</span>
+    </div>
+
+    <!-- 0. 開業までのロードマップ -->
+    <h2>0 開業までのロードマップ</h2>
+    <div class="roadmap-list">
+        <div class="roadmap-item">
+            <span class="roadmap-step">STEP 1</span> 契約締結
+        </div>
+        <div class="roadmap-item">
+            <span class="roadmap-step">STEP 2</span> 出店準備
+            <span class="roadmap-detail">（エリア選定、物件探し、賃貸借契約、資金計画の最終確認）</span>
+        </div>
+        <div class="roadmap-item">
+            <span class="roadmap-step">STEP 3</span> 店舗づくり
+            <span class="roadmap-detail">（レイアウト・デザイン決定、内装工事、備品発注）</span>
+        </div>
+        <div class="roadmap-item">
+            <span class="roadmap-step">STEP 4</span> 人材・研修
+            <span class="roadmap-detail">（スタッフ採用、技術・接客研修）</span>
+        </div>
+        <div class="roadmap-item">
+            <span class="roadmap-step">STEP 5</span> 開業準備
+            <span class="roadmap-detail">（ホットペッパー・POS導入、備品設置、シフト作成）</span>
+        </div>
+        <div class="roadmap-item">
+            <span class="roadmap-step">STEP 6</span> グランドオープン
+            <span class="roadmap-detail">（初期集客、予約対応）</span>
+        </div>
+    </div>
+
+    <!-- 1. 資金計画 -->
+    <h2>1 資金計画：初期費用の目安と内訳</h2>
+    <p>開業にあたり、以下の費用が発生します。資金繰りの計画にお役立てください。<br>
+    <span class="note">※下記金額は概算であり、実際の契約条件や市場状況により変動する可能性があります。</span></p>
+
+    <table>
+        <tr>
+            <th>項目</th>
+            <th>費用目安</th>
+            <th>備考・内訳</th>
+        </tr>
+        <tr>
+            <td>スタッフ研修費</td>
+            <td>20万円 / 1名</td>
+            <td>別途、研修場所への交通費・宿泊費が必要です。</td>
+        </tr>
+        <tr>
+            <td>採用費用</td>
+            <td>13 ～ 26万円</td>
+            <td>求人媒体や採用手法により変動します。</td>
+        </tr>
+        <tr>
+            <td>設備・備品購入</td>
+            <td>50 ～ 70万円</td>
+            <td>施術ベッド、ワゴン、照明器具など。</td>
+        </tr>
+        <tr>
+            <td>内装工事費</td>
+            <td>物件により変動</td>
+            <td>物件の状態（居抜き等）により変動します。</td>
+        </tr>
+        <tr>
+            <td>レジ準備金</td>
+            <td>8万円</td>
+            <td>日々の釣銭用（100円玉:1.5万 / 1,000円札:6.5万）</td>
+        </tr>
+    </table>
+
+    <!-- 2. 開業準備 -->
+    <h2>2 開業準備：必須To-Doリスト</h2>
+    <p>店舗オープンまでに必ず完了させるべき項目です。</p>
+
+    <div class="todo-section">
+        <span class="todo-title">① 事務・契約関連</span>
+        <ul>
+            <li><strong>FCマニュアルの熟読</strong>: 本部の運営方針とルールを正確に把握してください。不明点は担当者へ確認しましょう。</li>
+            <li><strong>従業員契約書の締結（必須）</strong>: 採用スタッフと雇用契約を結びます。法的なトラブルを防ぐため必ず実施してください。</li>
+        </ul>
+    </div>
+
+    <div class="todo-section">
+        <span class="todo-title">② 設備・システム</span>
+        <ul>
+            <li><strong>Square（決済端末）設定</strong>: クレジットカード決済がスムーズに行えるよう、ネットワーク接続とテスト決済を実施します。</li>
+            <li><strong>防犯カメラの設置・接続</strong>: セキュリティ確保のため、カメラの画角調整と録画設定が正しく機能しているか確認します。</li>
+        </ul>
+    </div>
+
+    <div class="todo-section">
+        <span class="todo-title">③ 金銭準備</span>
+        <ul>
+            <li><strong>釣銭（両替）の準備</strong>: 営業開始日に向けて、合計 <strong>80,000円分</strong> の釣銭を用意します。<br>
+            <span class="note">（内訳目安：100円玉 15,000円分 / 1,000円札 65,000円分）</span></li>
+        </ul>
+    </div>
+
+    <!-- 3. 運営ルーティン -->
+    <h2>3 運営ルーティン：シフト管理・売上管理</h2>
+    <p>店舗運営開始後、オーナー様または店長が定期的に行う重要な業務フローです。</p>
+
+    <h3>シフト管理（毎月実施）</h3>
+    <ol>
+        <li><strong>希望休の確認（毎月5日まで）</strong>
+            <ul><li>スタッフから翌月分の希望休を提出させ、5日までに内容を確認・確定します。</li></ul>
+        </li>
+        <li><strong>翌月シフトの作成</strong>
+            <ul><li>希望休を考慮し、予約枠に穴（空きすぎる時間）が開かないよう調整してシフトを組みます。</li></ul>
+        </li>
+        <li><strong>システム反映と最終確認</strong>
+            <ul><li>予約システム等へ登録し、間違いがないかダブルチェックを行います。</li></ul>
+        </li>
+    </ol>
+
+    <h3>売上管理（随時・定期）</h3>
+    <ul>
+        <li><strong>売上金の回収</strong>: 店舗にある現金を回収し、銀行口座へ入金等の処理を行います。<br>
+        <span class="note">※ 頻度：オーナー様の判断にて決定してください（防犯上、定期的な回収を推奨します）。</span></li>
+        <li><strong>現金管理の注意点</strong>:
+            <ul>
+                <li>釣銭の補充：日々の営業で不足しないよう、適宜両替を行ってください。</li>
+                <li>保管場所：レジ内の現金は最小限にし、多額の現金は店舗に放置しないようにしましょう。</li>
+            </ul>
+        </li>
+    </ul>
+
+    <!-- 4. 緊急時対応 -->
+    <h2>4 緊急時対応：トラブル発生時の手順</h2>
+
+    <div class="alert-box">
+        <div class="alert-title">当日欠勤・スタッフ不足時の対応フロー</div>
+        <div class="alert-text">トラブル時はパニックにならず、「お客様への連絡」を最優先することが店舗の信頼を守ります。</div>
+
+        <div class="flow-step">
+            <span class="flow-step-title">STEP 1：お客様への連絡（最優先対応）</span>
+            該当予約のお客様へ、直ちにSMSまたは予約システムでメッセージを送信します。お詫びと共に、予約変更のお願いを丁重に伝えます。
+        </div>
+
+        <div class="flow-step">
+            <span class="flow-step-title">STEP 2：状況把握とシフト調整</span>
+            可能であれば他スタッフへの応援要請を行います。対応不可能な場合、予約枠の閉鎖処理を行い、二次被害を防ぎます。
+        </div>
+
+        <div class="flow-step">
+            <span class="flow-step-title">STEP 3：スピードと誠実な対応</span>
+            連絡用テンプレートを事前に用意し、迅速に対応します。連絡遅延はクレームの原因です。「誠実さ」が鍵となります。
+        </div>
+
+        <div class="action-item">
+            ACTION ITEM: 緊急連絡用テンプレートを事前に作成しておきましょう。
+        </div>
+    </div>
+
+    <!-- 詳細フローボタン -->
+    <div class="button-container">
+        <a href="https://swoosh-jp.github.io/shousai/%E5%8A%A0%E7%9B%9F%E5%BE%8C%E3%83%95%E3%83%AD%E3%83%BC%E8%A9%B3%E7%B4%B0.html" class="detail-button" target="_blank">
+            詳細フロー &nbsp; &rarr;
+        </a>
+        <a href="https://docs.google.com/spreadsheets/d/1NSSv7G3FbGNPLiBpJ3eLFpssplMqMNUetPO2AQMH18w/edit?gid=0#gid=0" class="detail-button" target="_blank">
+            詳細ToDoリスト &nbsp; &rarr;
+        </a>
+    </div>
+
+    <div class="doc-footer">
+        <span>CONFIDENTIAL DOCUMENT</span>
+    </div>
+
+</div>
+
+</body>
+</html>
